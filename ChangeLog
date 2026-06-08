@@ -1,6 +1,7 @@
 CHANGES
 =======
 
+* Add support for filter regex
 * Add pagination for list repositories and tags
 * Improve condition for setting expiration time
 * Update README file; switch to pycodestyle from flake8

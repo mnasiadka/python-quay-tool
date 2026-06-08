@@ -121,6 +121,8 @@ def get_args():
                           choices=["public", "private"])
     optional.add_argument("--filter-regex", help="Filter repositories by "
                           "name using a regular expression")
+    optional.add_argument("--names-only", help="Print only repository names",
+                          action="store_true")
     optional.add_argument("--insecure", help="Skip validating SSL cert",
                           action="store_false")
     return parser.parse_args()
@@ -680,7 +682,11 @@ def main():
         repos = list_repositories(args.api_url, headers, args.insecure,
                                   args.organization, args.visibility,
                                   args.filter_regex)
-        print(repos)
+        if args.names_only:
+            for repo in repos['repositories']:
+                print(repo['name'])
+        else:
+            print(repos)
     elif args.restore_tag:
         repos = get_organization_details(args.api_url, headers, args.insecure,
                                          args.organization, args.repository,

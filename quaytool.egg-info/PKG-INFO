@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: quaytool
-Version: 0.0.1.dev25
+Version: 0.0.1.dev26
 Summary: A tool for maintain Quay container image registry service
 Home-page: https://softwarefactory-project.io/
 Author: Software Factory Project
@@ -18,6 +18,7 @@ Classifier: Programming Language :: Python :: 3.8
 Classifier: Programming Language :: Python :: 3.9
 Classifier: Programming Language :: Python :: 3.10
 License-File: LICENSE
+License-File: AUTHORS
 Requires-Dist: pbr>=1.6
 Requires-Dist: requests<2.27
 Dynamic: author
