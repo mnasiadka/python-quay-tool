@@ -17,6 +17,7 @@
 import argparse
 import datetime
 import logging
+import re
 import requests
 import os
 import sys
@@ -118,6 +119,8 @@ def get_args():
                           "visibility: public or private. NOTE: need --token "
                           "parameter.",
                           choices=["public", "private"])
+    optional.add_argument("--filter-regex", help="Filter repositories by "
+                          "name using a regular expression")
     optional.add_argument("--insecure", help="Skip validating SSL cert",
                           action="store_false")
     return parser.parse_args()
@@ -264,7 +267,8 @@ def create_repository(api_url, headers, insecure, organization, repositories):
         r.raise_for_status()
 
 
-def list_repositories(api_url, headers, insecure, organization, visibility):
+def list_repositories(api_url, headers, insecure, organization, visibility,
+                      filter_regex=None):
     url = "%s/repository?" % api_url
     if visibility == 'public':
         url += "public=true"
@@ -287,6 +291,10 @@ def list_repositories(api_url, headers, insecure, organization, visibility):
         next_page = data.get('next_page')
         if not next_page:
             break
+
+    if filter_regex:
+        pattern = re.compile(filter_regex)
+        repositories = [r for r in repositories if pattern.search(r['name'])]
 
     return {'repositories': repositories}
 
@@ -670,7 +678,8 @@ def main():
                    args.team, args.user)
     elif args.list_repositories:
         repos = list_repositories(args.api_url, headers, args.insecure,
-                                  args.organization, args.visibility)
+                                  args.organization, args.visibility,
+                                  args.filter_regex)
         print(repos)
     elif args.restore_tag:
         repos = get_organization_details(args.api_url, headers, args.insecure,

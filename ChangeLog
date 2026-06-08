@@ -1,0 +1,28 @@
+CHANGES
+=======
+
+* Add pagination for list repositories and tags
+* Improve condition for setting expiration time
+* Update README file; switch to pycodestyle from flake8
+* Print better message when restore tag, set expiration time or cancel
+* Change condition for expiring tag
+* Run CI tests with Centos 9 Stream
+* Fix an example in the README.md
+* Add workaround for never ending loop when next\_page token is set
+* Add debug option
+* revert 26396 and fix roles path
+* Change the way hostname is set
+* Add feature to expire a tag
+* Add feature to restore deleted tag
+* Fix prototype creation
+* Provide token by using ADMIN\_TOKEN environment variable
+* Add feature to set permissions to a user for a repository
+* Change Quay users var
+* Check if member already exists in the team; check user is in prototypes
+* Add functional tests for validating Quay tool
+* Add features: create team, create prototypes, add member to the team
+* Add feature - create and manage robot
+* Rename library name from quay\_tool to quaytool
+* Initial commit
+* ManageSF commit
+* Initial empty repository
